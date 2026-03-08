@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Abviente – For the Earth, For the Future</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  /* ── TOKENS ── */
+  :root {
+    --green-deep:   #0d2b1a;
+    --green-mid:    #1a4a2e;
+    --green-rich:   #2d6a4f;
+    --green-bright: #52b788;
+    --green-light:  #95d5b2;
+    --gold:         #d4a843;
+    --cream:        #f5f0e8;
+    --cream-dark:   #ece5d4;
+    --white:        #fefcf8;
+    --text-dark:    #0d1f0f;
+    --text-mid:     #2d4a35;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 60px;
+    background: rgba(13,43,26,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(82,183,136,0.15);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 900;
+    color: var(--green-light);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 1px; background: var(--green-bright);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .nav-links a:hover { color: var(--green-light); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: var(--green-bright); color: var(--green-deep);
+    border: none; padding: 10px 24px; border-radius: 100px;
+    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    font-size: 14px; cursor: pointer; transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .nav-cta:hover { background: var(--green-light); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(82,183,136,0.3); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    overflow: hidden;
+    background: var(--green-deep);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(45,106,79,0.5) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 10% 80%, rgba(82,183,136,0.15) 0%, transparent 60%),
+      linear-gradient(160deg, #0d2b1a 0%, #0a1f12 60%, #061410 100%);
+  }
+  /* Animated leaf circles */
+  .hero-orb {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(82,183,136,0.12);
+    animation: pulse-orb 8s ease-in-out infinite;
+  }
+  .hero-orb:nth-child(1) { width:600px;height:600px;top:-100px;right:-100px;animation-delay:0s; }
+  .hero-orb:nth-child(2) { width:400px;height:400px;top:10%;right:5%;animation-delay:-3s; border-color:rgba(148,213,178,0.08); }
+  .hero-orb:nth-child(3) { width:250px;height:250px;top:20%;right:15%;animation-delay:-6s; border-color:rgba(212,168,67,0.1); }
+  @keyframes pulse-orb {
+    0%,100% { transform: scale(1) rotate(0deg); opacity:0.6; }
+    50% { transform: scale(1.05) rotate(5deg); opacity:1; }
+  }
+
+  /* Floating leaves */
+  .leaf { position:absolute; font-size:24px; animation: float-leaf linear infinite; opacity:0.15; }
+  .leaf:nth-child(4){left:5%;animation-duration:20s;animation-delay:0s;font-size:20px;}
+  .leaf:nth-child(5){left:15%;animation-duration:25s;animation-delay:-5s;font-size:30px;}
+  .leaf:nth-child(6){left:80%;animation-duration:18s;animation-delay:-10s;font-size:16px;}
+  .leaf:nth-child(7){left:90%;animation-duration:22s;animation-delay:-15s;font-size:28px;}
+  @keyframes float-leaf {
+    0% { transform: translateY(110vh) rotate(0deg); opacity:0; }
+    10% { opacity:0.15; }
+    90% { opacity:0.15; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity:0; }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 60px; max-width: 820px;
+    animation: hero-in 1.2s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  @keyframes hero-in {
+    from { opacity:0; transform: translateY(40px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.2em;
+    color: var(--green-bright); text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 28px;
+    animation: hero-in 1.2s 0.1s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .hero-eyebrow::before {
+    content:''; display:inline-block; width:32px; height:1px; background:var(--green-bright);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 900; line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 32px;
+    animation: hero-in 1.2s 0.2s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--green-light);
+    display: block;
+  }
+  .hero-title .gold { color: var(--gold); }
+  .hero-body {
+    font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.6);
+    max-width: 540px; margin-bottom: 48px;
+    animation: hero-in 1.2s 0.3s cubic-bezier(0.16,1,0.3,1) both;
+    font-weight: 300;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; align-items: center;
+    animation: hero-in 1.2s 0.4s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .btn-primary {
+    background: var(--green-bright); color: var(--green-deep);
+    border: none; padding: 16px 36px; border-radius: 100px;
+    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    font-size: 16px; cursor: pointer; transition: all 0.25s;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--green-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(82,183,136,0.35); }
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.8);
+    padding: 16px 32px; border-radius: 100px;
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    font-size: 16px; cursor: pointer; transition: all 0.25s;
+    background: transparent; text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--green-bright); color: var(--green-light); }
+
+  /* Hero stats bar */
+  .hero-stats {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    display: flex;
+    border-top: 1px solid rgba(82,183,136,0.15);
+    z-index: 2;
+    animation: hero-in 1.2s 0.6s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .stat-block {
+    flex: 1; padding: 28px 48px;
+    border-right: 1px solid rgba(82,183,136,0.1);
+    text-align: center;
+  }
+  .stat-block:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 900; color: var(--green-bright);
+    line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 6px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 120px 60px; }
+  .section-tag {
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--green-rich); font-weight: 700;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .section-tag::before { content:''; display:inline-block; width:24px; height:1px; background:var(--green-rich); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 56px); font-weight: 900;
+    line-height: 1.1; color: var(--green-deep);
+  }
+  .section-title em { font-style: italic; color: var(--green-rich); }
+
+  /* ── MISSION SECTION ── */
+  .mission { background: var(--cream); }
+  .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .mission-left {}
+  .mission-text {
+    font-size: 18px; line-height: 1.8; color: var(--text-mid);
+    margin: 28px 0 40px; font-weight: 300;
+  }
+  .mission-quote {
+    border-left: 3px solid var(--green-bright);
+    padding: 20px 28px;
+    background: rgba(82,183,136,0.06);
+    border-radius: 0 12px 12px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-style: italic; color: var(--green-deep);
+    line-height: 1.6;
+  }
+  .mission-pillars { display: flex; flex-direction: column; gap: 20px; }
+  .pillar {
+    background: var(--white); border-radius: 16px;
+    padding: 28px; display: flex; gap: 20px;
+    border: 1px solid rgba(45,106,79,0.1);
+    transition: all 0.3s;
+  }
+  .pillar:hover { transform: translateX(6px); box-shadow: 0 12px 40px rgba(45,106,79,0.1); border-color: var(--green-bright); }
+  .pillar-icon { font-size: 32px; flex-shrink: 0; }
+  .pillar-title { font-weight: 700; font-size: 16px; color: var(--green-deep); margin-bottom: 6px; }
+  .pillar-text { font-size: 14px; color: var(--text-mid); line-height: 1.6; font-weight: 300; }
+
+  /* ── CAUSES SECTION ── */
+  .causes { background: var(--green-deep); }
+  .causes .section-tag { color: var(--green-bright); }
+  .causes .section-tag::before { background: var(--green-bright); }
+  .causes .section-title { color: var(--white); }
+  .causes .section-title em { color: var(--green-light); }
+  .causes-intro { font-size: 17px; color: rgba(255,255,255,0.55); font-weight:300; line-height:1.7; max-width:560px; margin:20px 0 60px; }
+  .causes-header { max-width:1200px; margin:0 auto; }
+  .causes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; max-width:1200px; margin:0 auto; }
+  .cause-card {
+    background: rgba(255,255,255,0.04);
+    padding: 44px 36px;
+    border: 1px solid rgba(82,183,136,0.1);
+    transition: all 0.35s; cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .cause-card::before {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(82,183,136,0.08), transparent);
+    opacity:0; transition: opacity 0.35s;
+  }
+  .cause-card:hover { background: rgba(82,183,136,0.08); border-color: rgba(82,183,136,0.3); transform: translateY(-4px); }
+  .cause-card:hover::before { opacity:1; }
+  .cause-icon { font-size: 44px; margin-bottom: 20px; display:block; }
+  .cause-title { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--white); margin-bottom:14px; }
+  .cause-text { font-size:14px; color:rgba(255,255,255,0.5); line-height:1.7; font-weight:300; }
+  .cause-link {
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:13px; font-weight:600; color:var(--green-bright);
+    text-decoration:none; margin-top:20px;
+    letter-spacing:0.03em; transition: gap 0.2s;
+  }
+  .cause-card:hover .cause-link { gap:10px; }
+
+  /* ── IMPACT NUMBERS ── */
+  .impact { background: var(--cream-dark); padding: 100px 60px; }
+  .impact-inner { max-width:1200px; margin:0 auto; }
+  .impact-grid { display:grid; grid-template-columns: repeat(4,1fr); gap:2px; margin-top:60px; }
+  .impact-cell {
+    background: var(--white); padding:44px 32px;
+    text-align:center; border:1px solid rgba(45,106,79,0.08);
+    transition: all 0.3s;
+  }
+  .impact-cell:hover { background:var(--green-deep); }
+  .impact-cell:hover .impact-num { color:var(--green-light); }
+  .impact-cell:hover .impact-label { color:rgba(255,255,255,0.5); }
+  .impact-num {
+    font-family:'Playfair Display',serif; font-size:52px; font-weight:900;
+    color:var(--green-deep); line-height:1; transition:color 0.3s;
+  }
+  .impact-num span { font-size:28px; color:var(--gold); }
+  .impact-label { font-size:13px; color:var(--text-mid); margin-top:10px; text-transform:uppercase; letter-spacing:0.08em; font-weight:500; transition:color 0.3s; }
+
+  /* ── PROGRAMS ── */
+  .programs { background: var(--white); }
+  .programs-inner { max-width:1200px; margin:0 auto; }
+  .programs-grid { display:grid; grid-template-columns: 2fr 1fr 1fr; gap:20px; margin-top:56px; }
+  .prog-card {
+    border-radius:20px; overflow:hidden;
+    position:relative; min-height:320px;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:32px; cursor:pointer;
+    transition: transform 0.35s, box-shadow 0.35s;
+  }
+  .prog-card:hover { transform:translateY(-6px); box-shadow: 0 24px 60px rgba(13,43,26,0.2); }
+  .prog-bg {
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:140px; line-height:1;
+    transition: transform 0.4s;
+  }
+  .prog-card:hover .prog-bg { transform: scale(1.1); }
+  .prog-card-1 .prog-bg { background: linear-gradient(135deg,#0d3320,#1a5c36); }
+  .prog-card-2 .prog-bg { background: linear-gradient(135deg,#0d2b42,#1a4a6e); }
+  .prog-card-3 .prog-bg { background: linear-gradient(135deg,#3d2b0d,#6e4e1a); }
+  .prog-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+  }
+  .prog-content { position:relative; z-index:1; }
+  .prog-tag { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--green-bright); margin-bottom:10px; font-weight:700; }
+  .prog-title { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--white); line-height:1.2; margin-bottom:10px; }
+  .prog-desc { font-size:13px; color:rgba(255,255,255,0.65); line-height:1.6; font-weight:300; }
+
+  /* ── TAKE ACTION ── */
+  .action { background: var(--green-mid); padding:120px 60px; }
+  .action-inner { max-width:1200px; margin:0 auto; }
+  .action .section-tag { color:var(--green-light); }
+  .action .section-tag::before { background:var(--green-light); }
+  .action .section-title { color:var(--white); margin-bottom:60px; }
+  .action-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .action-card {
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:20px; padding:36px;
+    text-align:center; transition:all 0.3s;
+  }
+  .action-card:hover { background:rgba(255,255,255,0.1); transform:translateY(-4px); }
+  .action-emoji { font-size:48px; margin-bottom:20px; display:block; }
+  .action-title { font-family:'Playfair Display',serif; font-size:22px; color:var(--white); margin-bottom:12px; }
+  .action-text { font-size:14px; color:rgba(255,255,255,0.55); line-height:1.7; font-weight:300; margin-bottom:24px; }
+  .btn-action {
+    border:1px solid var(--green-bright); color:var(--green-bright);
+    background:transparent; padding:12px 28px; border-radius:100px;
+    font-weight:600; font-size:14px; cursor:pointer;
+    font-family:'DM Sans',sans-serif; transition:all 0.25s;
+  }
+  .btn-action:hover { background:var(--green-bright); color:var(--green-deep); }
+
+  /* ── NEWSLETTER ── */
+  .newsletter { background: var(--green-deep); padding:100px 60px; }
+  .newsletter-inner {
+    max-width:700px; margin:0 auto; text-align:center;
+  }
+  .newsletter .section-title { color:var(--white); margin-bottom:16px; }
+  .newsletter-sub { font-size:17px; color:rgba(255,255,255,0.5); font-weight:300; margin-bottom:44px; line-height:1.7; }
+  .newsletter-form { display:flex; gap:0; max-width:500px; margin:0 auto; }
+  .newsletter-form input {
+    flex:1; padding:16px 24px; border:1px solid rgba(82,183,136,0.3);
+    border-right:none; border-radius:100px 0 0 100px;
+    background:rgba(255,255,255,0.05); color:var(--white);
+    font-family:'DM Sans',sans-serif; font-size:15px; outline:none;
+  }
+  .newsletter-form input::placeholder { color:rgba(255,255,255,0.3); }
+  .newsletter-form input:focus { border-color:var(--green-bright); background:rgba(82,183,136,0.08); }
+  .newsletter-form button {
+    padding:16px 32px; background:var(--green-bright); color:var(--green-deep);
+    border:none; border-radius:0 100px 100px 0;
+    font-family:'DM Sans',sans-serif; font-weight:700; font-size:15px; cursor:pointer;
+    transition:all 0.25s;
+  }
+  .newsletter-form button:hover { background:var(--green-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060e08; padding:60px 60px 40px;
+    border-top:1px solid rgba(82,183,136,0.08);
+  }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:60px; max-width:1200px; margin:0 auto; }
+  .footer-brand {
+    font-family:'Playfair Display',serif; font-size:28px; font-weight:900;
+    color:var(--green-light); margin-bottom:16px;
+  }
+  .footer-brand span { color:var(--gold); }
+  .footer-tagline { font-size:14px; color:rgba(255,255,255,0.35); line-height:1.7; font-weight:300; max-width:260px; }
+  .footer-col-title { font-size:11px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--green-bright); margin-bottom:20px; }
+  .footer-links { list-style:none; display:flex; flex-direction:column; gap:12px; }
+  .footer-links a { color:rgba(255,255,255,0.4); text-decoration:none; font-size:14px; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--green-light); }
+  .footer-bottom {
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:40px; margin-top:40px;
+    border-top:1px solid rgba(255,255,255,0.06);
+    max-width:1200px; margin:40px auto 0;
+  }
+  .footer-copy { font-size:13px; color:rgba(255,255,255,0.25); }
+  .footer-socials { display:flex; gap:16px; }
+  .social-btn {
+    width:36px; height:36px; border-radius:50%;
+    border:1px solid rgba(255,255,255,0.1);
+    display:flex; align-items:center; justify-content:center;
+    color:rgba(255,255,255,0.4); font-size:16px; text-decoration:none;
+    transition:all 0.2s;
+  }
+  .social-btn:hover { border-color:var(--green-bright); color:var(--green-bright); background:rgba(82,183,136,0.1); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity:0; transform:translateY(32px);
+    transition: opacity 0.7s, transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-delay-1 { transition-delay:0.1s; }
+  .reveal-delay-2 { transition-delay:0.2s; }
+  .reveal-delay-3 { transition-delay:0.3s; }
+  .reveal-delay-4 { transition-delay:0.4s; }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    background:var(--green-bright); overflow:hidden;
+    padding:12px 0; white-space:nowrap;
+  }
+  .ticker-track {
+    display:inline-flex; gap:60px;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-item {
+    font-family:'Space Mono',monospace; font-size:12px;
+    font-weight:700; color:var(--green-deep); letter-spacing:0.08em;
+    text-transform:uppercase; flex-shrink:0;
+  }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Abvi<span>ente</span></div>
+  <ul class="nav-links">
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#causes">Causes</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#action">Take Action</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Donate Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-orb"></div>
+  <div class="leaf">🌿</div>
+  <div class="leaf">🍃</div>
+  <div class="leaf">🌱</div>
+  <div class="leaf">🍀</div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Environmental Advocacy Since 2010</p>
+    <h1 class="hero-title">
+      Protect Our<br>
+      <em>Planet.</em>
+      Secure Our<br>
+      <span class="gold">Future.</span>
+    </h1>
+    <p class="hero-body">
+      Abviente is a movement dedicated to environmental protection, 
+      climate awareness, and building a sustainable world — one community, 
+      one forest, one ocean at a time.
+    </p>
+    <div class="hero-actions">
+      <a href="#action" class="btn-primary">Join the Movement →</a>
+      <a href="#causes" class="btn-ghost">Our Causes</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-block">
+      <div class="stat-num">50K+</div>
+      <div class="stat-label">Active Members</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">120</div>
+      <div class="stat-label">Communities Reached</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">2M</div>
+      <div class="stat-label">Trees Planted</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">85</div>
+      <div class="stat-label">Active Campaigns</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">🌿 Reforest the Philippines</span>
+    <span class="ticker-item">🌊 Clean Our Oceans</span>
+    <span class="ticker-item">♻️ Zero Waste Future</span>
+    <span class="ticker-item">🌡️ Fight Climate Change</span>
+    <span class="ticker-item">🦋 Protect Biodiversity</span>
+    <span class="ticker-item">☀️ Renewable Energy Now</span>
+    <span class="ticker-item">🌿 Reforest the Philippines</span>
+    <span class="ticker-item">🌊 Clean Our Oceans</span>
+    <span class="ticker-item">♻️ Zero Waste Future</span>
+    <span class="ticker-item">🌡️ Fight Climate Change</span>
+    <span class="ticker-item">🦋 Protect Biodiversity</span>
+    <span class="ticker-item">☀️ Renewable Energy Now</span>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="mission-grid">
+    <div class="mission-left reveal">
+      <p class="section-tag">Who We Are</p>
+      <h2 class="section-title">Our <em>Mission</em> &amp; Vision</h2>
+      <p class="mission-text">
+        Abviente believes that every action — no matter how small — contributes 
+        to the health of our planet. We empower individuals and communities to 
+        champion environmental causes through education, advocacy, and direct action.
+      </p>
+      <blockquote class="mission-quote">
+        "The Earth does not belong to us — we belong to the Earth. It is our duty to protect it for generations to come."
+      </blockquote>
+    </div>
+    <div class="mission-pillars reveal reveal-delay-2">
+      <div class="pillar">
+        <span class="pillar-icon">🌱</span>
+        <div>
+          <div class="pillar-title">Education &amp; Awareness</div>
+          <div class="pillar-text">We raise environmental consciousness through workshops, campaigns, and community outreach programs nationwide.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">⚖️</span>
+        <div>
+          <div class="pillar-title">Policy Advocacy</div>
+          <div class="pillar-text">We push for stronger environmental policies and hold corporations and governments accountable for their ecological impact.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">🤝</span>
+        <div>
+          <div class="pillar-title">Community Action</div>
+          <div class="pillar-text">We mobilize volunteers for tree planting, coastal cleanups, waste management drives, and local eco-restoration projects.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">🔬</span>
+        <div>
+          <div class="pillar-title">Research &amp; Innovation</div>
+          <div class="pillar-text">We support scientific research and promote innovative green technologies that offer sustainable solutions for the future.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAUSES -->
+<section class="causes" id="causes">
+  <div class="causes-header reveal">
+    <p class="section-tag">What We Fight For</p>
+    <h2 class="section-title">Our <em>Core</em> Causes</h2>
+    <p class="causes-intro">From forests to oceans, from air quality to climate justice — these are the battles we fight every single day.</p>
+  </div>
+  <div class="causes-grid">
+    <div class="cause-card reveal reveal-delay-1">
+      <span class="cause-icon">🌲</span>
+      <div class="cause-title">Deforestation Crisis</div>
+      <p class="cause-text">The Philippines loses thousands of hectares of forest every year. We fight to protect remaining forests and restore what has been lost through aggressive reforestation campaigns.</p>
+      <a href="#" class="cause-link">Learn More →</a>
+    </div>
+    <div class="cause-card reveal reveal-delay-2">
+      <span class="cause-icon">🌊</span>
+      <div class="cause-title">Ocean Pollution</div>
+      <p class="cause-text">Plastic waste chokes our seas, killing marine life and contaminating our food supply. We lead coastal cleanup initiatives and lobby for stronger anti-pollution legislation.</p>
+      <a href="#" class="cause-link">Learn More →</a>
+    </div>
+    <div class="cause-card reveal reveal-delay-3">
+      <span class="cause-icon">🌡️</span>
+      <div class="cause-title">Climate Change</div>
+      <p class="cause-text">Rising temperatures threaten our agriculture, water sources, and coastal communities. We advocate for urgent climate action at every level of government and society.</p>
+      <a href="#" class="cause-link">Learn More →</a>
+    </div>
+    <div class="cause-card reveal reveal-delay-1">
+      <span class="cause-icon">🏭</span>
+      <div class="cause-title">Air Quality</div>
+      <p class="cause-text">Industrial emissions and vehicle pollution are silently harming millions. We push for clean energy transition and stricter emission standards to protect public health.</p>
+      <a href="#" class="cause-link">Learn More →</a>
+    </div>
+    <div class="cause-card reveal reveal-delay-2">
+      <span class="cause-icon">🦜</span>
+      <div class="cause-title">Biodiversity Loss</div>
+      <p class="cause-text">Thousands of species face extinction due to habitat destruction. We work to establish protected areas, wildlife corridors, and enforce anti-poaching laws.</p>
+      <a href="#" class="cause-link">Learn More →</a>
+    </div>
+    <div class="cause-card reveal reveal-delay-3">
+      <span class="cause-icon">💧</span>
+      <div class="cause-title">Water Security</div>
+      <p class="cause-text">Clean water is a right, not a privilege. We address water pollution, protect watersheds, and advocate for equitable access to safe water across all communities.</p>
+      <a href="#" class="cause-link">Learn More →</a>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="impact-inner">
+    <div class="reveal">
+      <p class="section-tag">Our Impact</p>
+      <h2 class="section-title">Numbers That <em>Matter</em></h2>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-cell reveal reveal-delay-1">
+        <div class="impact-num">2<span>M+</span></div>
+        <div class="impact-label">Trees Planted</div>
+      </div>
+      <div class="impact-cell reveal reveal-delay-2">
+        <div class="impact-num">850<span>T</span></div>
+        <div class="impact-label">Trash Collected (kg)</div>
+      </div>
+      <div class="impact-cell reveal reveal-delay-3">
+        <div class="impact-num">120<span>+</span></div>
+        <div class="impact-label">Partner Communities</div>
+      </div>
+      <div class="impact-cell reveal reveal-delay-4">
+        <div class="impact-num">15<span>+</span></div>
+        <div class="impact-label">Laws Influenced</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <div class="programs-inner">
+    <div class="reveal">
+      <p class="section-tag">What We Do</p>
+      <h2 class="section-title">Our <em>Programs</em></h2>
+    </div>
+    <div class="programs-grid">
+      <div class="prog-card prog-card-1 reveal reveal-delay-1">
+        <div class="prog-bg">🌲</div>
+        <div class="prog-overlay"></div>
+        <div class="prog-content">
+          <div class="prog-tag">Flagship Program</div>
+          <div class="prog-title">Regreen Philippines Initiative</div>
+          <div class="prog-desc">Our landmark tree planting program targeting 5 million trees across critical watersheds and degraded forest lands by 2030.</div>
+        </div>
+      </div>
+      <div class="prog-card prog-card-2 reveal reveal-delay-2">
+        <div class="prog-bg">🌊</div>
+        <div class="prog-overlay"></div>
+        <div class="prog-content">
+          <div class="prog-tag">Monthly Drive</div>
+          <div class="prog-title">Coastal Guardian Cleanup</div>
+          <div class="prog-desc">Monthly coordinated beach and river cleanups in partnership with local government units and schools.</div>
+        </div>
+      </div>
+      <div class="prog-card prog-card-3 reveal reveal-delay-3">
+        <div class="prog-bg">☀️</div>
+        <div class="prog-overlay"></div>
+        <div class="prog-content">
+          <div class="prog-tag">Education</div>
+          <div class="prog-title">Eco Schools Program</div>
+          <div class="prog-desc">Integrating environmental education into school curricula across 500+ schools nationwide.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAKE ACTION -->
+<section class="action" id="action">
+  <div class="action-inner">
+    <div class="reveal">
+      <p class="section-tag">Get Involved</p>
+      <h2 class="section-title">Be the <em>Change</em></h2>
+    </div>
+    <div class="action-cards">
+      <div class="action-card reveal reveal-delay-1">
+        <span class="action-emoji">🙋</span>
+        <div class="action-title">Volunteer</div>
+        <p class="action-text">Join thousands of passionate individuals taking real action in your community — from tree planting to coastal cleanups and awareness drives.</p>
+        <button class="btn-action">Sign Up to Volunteer</button>
+      </div>
+      <div class="action-card reveal reveal-delay-2">
+        <span class="action-emoji">💚</span>
+        <div class="action-title">Donate</div>
+        <p class="action-text">Your contribution directly funds reforestation projects, cleanup drives, and environmental education for underserved communities.</p>
+        <button class="btn-action">Make a Donation</button>
+      </div>
+      <div class="action-card reveal reveal-delay-3">
+        <span class="action-emoji">📢</span>
+        <div class="action-title">Advocate</div>
+        <p class="action-text">Use your voice. Sign petitions, share campaigns, and push for policy change in your local community and beyond.</p>
+        <button class="btn-action">Start Advocating</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+  <div class="newsletter-inner reveal">
+    <p class="section-tag" style="justify-content:center;color:var(--green-bright);">Stay Connected</p>
+    <h2 class="section-title">Join Our <em style="color:var(--green-light);">Community</em></h2>
+    <p class="newsletter-sub">Get the latest news on environmental campaigns, volunteer opportunities, and impact stories delivered straight to your inbox.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email address"/>
+      <button type="button">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Abvi<span>ente</span></div>
+      <p class="footer-tagline">A movement for environmental protection and ecological awareness. For the Earth. For the Future. For us all.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Causes</div>
+      <ul class="footer-links">
+        <li><a href="#">Deforestation</a></li>
+        <li><a href="#">Ocean Pollution</a></li>
+        <li><a href="#">Climate Change</a></li>
+        <li><a href="#">Biodiversity</a></li>
+        <li><a href="#">Water Security</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Programs</div>
+      <ul class="footer-links">
+        <li><a href="#">Regreen Philippines</a></li>
+        <li><a href="#">Coastal Guardian</a></li>
+        <li><a href="#">Eco Schools</a></li>
+        <li><a href="#">Policy Watch</a></li>
+        <li><a href="#">Research Hub</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Organization</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Annual Reports</a></li>
+        <li><a href="#">News &amp; Events</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Abviente Environmental Group. All rights reserved.</div>
+    <div class="footer-socials">
+      <a class="social-btn" href="#" title="Facebook">f</a>
+      <a class="social-btn" href="#" title="Twitter">𝕏</a>
+      <a class="social-btn" href="#" title="Instagram">◎</a>
+      <a class="social-btn" href="#" title="YouTube">▶</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav shrink on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.padding = window.scrollY > 60 ? '14px 60px' : '22px 60px';
+  });
+
+  // Impact counter animation
+  function animateCounter(el, target, suffix='') {
+    let start = 0;
+    const duration = 1800;
+    const step = (timestamp) => {
+      if(!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target).toLocaleString() + suffix;
+      if(progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        const nums = e.target.querySelectorAll('.impact-num');
+        const data = [
+          {val:2000000, suffix:'M+', display:'2M+'},
+          {val:850, suffix:'T', display:'850T'},
+          {val:120, suffix:'+', display:'120+'},
+          {val:15, suffix:'+', display:'15+'}
+        ];
+        nums.forEach((n, i) => {
+          const span = n.querySelector('span');
+          const spanText = span ? span.outerHTML : '';
+          n.innerHTML = data[i].display + spanText;
+        });
+        counterObserver.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.5});
+  const impactGrid = document.querySelector('.impact-grid');
+  if(impactGrid) counterObserver.observe(impactGrid);
+</script>
+</body>
+</html>
